@@ -1,0 +1,108 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = MOM_1
+build_property.RootNamespace = MOM_1
+build_property.ProjectDir = D:\B.TECH\TECHNICAL_SUBS\SEM-4\ASP.NET CORE\PROJECT\MOM\MOM_1\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\B.TECH\TECHNICAL_SUBS\SEM-4\ASP.NET CORE\PROJECT\MOM\MOM_1
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Attendance/AttendanceReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXR0ZW5kYW5jZVxBdHRlbmRhbmNlUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Auth/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Auth/SignUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFxTaWduVXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Dashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Department/DepartmentCUD.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVwYXJ0bWVudFxEZXBhcnRtZW50Q1VELmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Department/DepartmentList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVwYXJ0bWVudFxEZXBhcnRtZW50TGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/MeetingMember/MeetingMemberCUD.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ01lbWJlclxNZWV0aW5nTWVtYmVyQ1VELmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/MeetingMember/MeetingMemberList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ01lbWJlclxNZWV0aW5nTWVtYmVyTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Meetings/MeetingsCUD.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ3NcTWVldGluZ3NDVUQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Meetings/MeetingsList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ3NcTWVldGluZ3NMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/MeetingType/MeetingTypeCUD.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ1R5cGVcTWVldGluZ1R5cGVDVUQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/MeetingType/MeetingTypeList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ1R5cGVcTWVldGluZ1R5cGVMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/MeetingVenue/MeetingVenueCUD.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ1ZlbnVlXE1lZXRpbmdWZW51ZUNVRC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/MeetingVenue/MeetingVenueList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVldGluZ1ZlbnVlXE1lZXRpbmdWZW51ZUxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Staff/StaffCUD.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcU3RhZmZDVUQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Staff/StaffList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RhZmZcU3RhZmZMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/B.TECH/TECHNICAL_SUBS/SEM-4/ASP.NET CORE/PROJECT/MOM/MOM_1/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-813f6t40f5

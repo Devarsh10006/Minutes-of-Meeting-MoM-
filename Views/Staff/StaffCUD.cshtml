@@ -1,0 +1,104 @@
+﻿@model MOM_1.Models.MOM_Staff
+
+@{
+    ViewData["Title"] = "Staff";
+}
+
+<div class="pagetitle">
+    <h1>Staff</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item">Master</li>
+            <li class="breadcrumb-item active">Add / Edit</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Add / Edit Staff Member</h5>
+
+                    <form asp-action="Save" asp-controller="Staff" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <input type="hidden" asp-for="StaffID" />
+
+                        <!-- Department -->
+                        <div class="row mb-3">
+                            <label asp-for="DepartmentID" class="col-sm-2 col-form-label"></label>
+                            <div class="col-sm-10">
+                                
+                                <select asp-for="DepartmentID"
+                                        asp-items="ViewBag.DepartmentList"
+                                        class="form-select">
+                                    <option value="">Select Department</option>
+                                </select>
+                                <span asp-validation-for="DepartmentID" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Staff Name -->
+                        <div class="row mb-3">
+                            <label asp-for="StaffName" class="col-sm-2 col-form-label"></label>
+                            <div class="col-sm-10">
+                                <input asp-for="StaffName" class="form-control" placeholder="Enter Staff Name" />
+                                <span asp-validation-for="StaffName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Mobile No -->
+                        <div class="row mb-3">
+                            <label asp-for="MobileNo" class="col-sm-2 col-form-label"></label>
+                            <div class="col-sm-10">
+                                <input asp-for="MobileNo" class="form-control" placeholder="Enter Mobile Number" />
+                                <span asp-validation-for="MobileNo" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="row mb-3">
+                            <label asp-for="EmailAddress" class="col-sm-2 col-form-label"></label>
+                            <div class="col-sm-10">
+                                <input asp-for="EmailAddress" class="form-control" placeholder="Enter Email Address" type="email"/>
+                                <span asp-validation-for="EmailAddress" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Remarks -->
+                        <div class="row mb-3">
+                            <label asp-for="Remarks" class="col-sm-2 col-form-label"></label>
+                            <div class="col-sm-10">
+                                <textarea asp-for="Remarks" class="form-control" rows="3" placeholder="Optional remarks"></textarea>
+                                <span asp-validation-for="Remarks" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success me-2">
+                                <i class="bi bi-check-circle"></i> Save
+                            </button>
+
+                            <button type="reset" class="btn btn-warning me-2">
+                                <i class="bi bi-arrow-clockwise"></i> Reset
+                            </button>
+
+                            <a asp-controller="Staff" asp-action="List" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

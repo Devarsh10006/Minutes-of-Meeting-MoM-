@@ -1,0 +1,142 @@
+﻿@model MOM_1.Models.MOM_Meetings
+@{
+    ViewData["Title"] = "Meeting";
+}
+
+<div class="pagetitle mb-3">
+    <h1 class="fw-bold">
+        @(Model.MeetingID == 0 ? "Schedule Meeting" : "Edit Meeting")
+    </h1>
+</div>
+
+<section class="section">
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body pt-4">
+
+            <form asp-action="Save"
+                  asp-controller="Meetings"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" asp-for="MeetingID" />
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Meeting Date</label>
+                        <input asp-for="MeetingDate"
+                               type="date"
+                               class="form-control" />
+                        <span asp-validation-for="MeetingDate"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Meeting Time</label>
+                        <input type="time"
+                               class="form-control"
+                               name="MeetingDate" />
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Meeting Type</label>
+                        <select asp-for="MeetingTypeID"
+                                asp-items="ViewBag.MeetingTypes"
+                                class="form-select">
+                            <option value="">Select Type</option>
+                        </select>
+                        <span asp-validation-for="MeetingTypeID"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Department</label>
+                        <select asp-for="DepartmentID"
+                                asp-items="ViewBag.Departments"
+                                class="form-select">
+                            <option value="">Select Department</option>
+                        </select>
+                        <span asp-validation-for="DepartmentID"
+                              class="text-danger small"></span>
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Venue</label>
+                        <select asp-for="MeetingVenueID"
+                                asp-items="ViewBag.Venues"
+                                class="form-select">
+                            <option value="">Select Venue</option>
+                        </select>
+                        <span asp-validation-for="MeetingVenueID"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select asp-for="IsCancelled"
+                                class="form-select">
+                            <option value="false">Scheduled</option>
+                            <option value="true">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Description</label>
+
+                    <textarea asp-for="MeetingDescription"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                    <span asp-validation-for="MeetingDescription"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Upload Document</label>
+
+                    <input type="file"
+                           name="DocumentFile"
+                           class="form-control" />
+
+                    @if (!string.IsNullOrEmpty(Model.DocumentPath))
+                    {
+                        <small class="text-muted">
+                            Current File: @Model.DocumentPath
+                        </small>
+                    }
+                </div>
+
+                <div class="text-center">
+
+                    <button type="submit"
+                            class="btn btn-success px-4 me-2">
+                        @(Model.MeetingID == 0 ? "Save Meeting" : "Update Meeting")
+                    </button>
+
+                    <button type="reset"
+                            class="btn btn-warning px-4 me-2">
+                        Reset
+                    </button>
+
+                    <a asp-action="List"
+                       asp-controller="Meetings"
+                       class="btn btn-secondary px-4">
+                        Back
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>

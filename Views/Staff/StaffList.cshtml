@@ -1,0 +1,152 @@
+﻿@model List<MOM_1.Models.MOM_Staff>
+
+@if (TempData["Success"] != null)
+{
+    <div id="successAlert"
+         class="alert alert-success alert-dismissible fade show"
+         role="alert"
+         style="position: fixed; top: 20px; right: 20px; z-index: 9999;
+                        min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <strong>@TempData["Success"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Warning"] != null)
+{
+    <div id="warningAlert"
+         class="alert alert-warning alert-dismissible fade show"
+         role="alert"
+         style="position: fixed; top: 20px; right: 20px; z-index: 9999;
+                        min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <i class="bi bi-pencil-fill me-2"></i>
+        <strong>@TempData["Warning"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Danger"] != null)
+{
+    <div id="dangerAlert"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert"
+         style="position: fixed; top: 20px; right: 20px; z-index: 9999;
+                        min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <i class="bi bi-trash-fill me-2"></i>
+        <strong>@TempData["Danger"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Staff List</h5>
+        <a asp-action="Index" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> Add Staff
+        </a>
+        
+        <a asp-action="ExportStaffToExcel"
+           asp-route-searchText="@ViewBag.SearchText"
+           class="btn btn-success btn-sm">
+            <i class="bi bi-file-earmark-spreadsheet"></i> Export to Excel
+        </a>
+    </div>
+
+    <div class="card-body">
+
+        <form method="post" asp-action="List" asp-controller="Staff" class="mb-3">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label for="SearchText" class="form-label">Search Staff</label>
+                    <input type="text"
+                           name="SearchText"
+                           id="SearchText"
+                           class="form-control"
+                           placeholder="Name, Mobile or Email..."
+                           value="@ViewBag.SearchText" />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-info">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                    <a asp-action="List" asp-controller="Staff"
+                       class="btn btn-secondary ms-2">
+                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <table class="table table-bordered table-hover align-middle table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Department</th>
+                    <th>Staff Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Remarks</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    int i = 1;
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.DepartmentID</td>
+                            <td>@item.StaffName</td>
+                            <td>@item.MobileNo</td>
+                            <td>@item.EmailAddress</td>
+                            <td>@item.Remarks</td>
+                            <td class="text-center">
+                                <a asp-action="Edit"
+                                   asp-controller="Staff"
+                                   asp-route-id="@item.StaffID"
+                                   class="btn btn-warning btn-sm me-1">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.StaffID"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure?');">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No staff found.
+                            <a asp-controller="Staff" asp-action="Index"
+                               class="btn btn-primary btn-sm ms-2">Add Staff</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        setTimeout(function () {
+            ['successAlert', 'warningAlert', 'dangerAlert'].forEach(function(id) {
+                let el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('show');
+                    setTimeout(() => el.remove(), 300);
+                }
+            });
+        }, 3000);
+    </script>
+}

@@ -1,0 +1,131 @@
+﻿@model List<MOM_1.Models.MOM_Attendance>
+@{
+    ViewData["Title"] = "Attendance Report";
+}
+
+<h2>Attendance Report</h2>
+
+<form method="get" class="row mb-3 g-2 align-items-end">
+
+    <div class="col-md-2">
+        <label class="form-label">Start Date</label>
+        <input type="date" name="startDate" class="form-control"
+               value="@ViewBag.StartDate" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">End Date</label>
+        <input type="date" name="endDate" class="form-control"
+               value="@ViewBag.EndDate" />
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Search</label>
+        <input type="text" name="searchText" class="form-control"
+               placeholder="Staff, Dept, Venue, Type..."
+               value="@ViewBag.SearchText" />
+    </div>
+
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i> Search
+        </button>
+        <a asp-action="Report" class="btn btn-secondary">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+        </a>
+    </div>
+
+    <div class="col-md-2 text-end">
+        <a asp-action="ExportToExcel"
+           asp-route-startDate="@ViewBag.StartDate"
+           asp-route-endDate="@ViewBag.EndDate"
+           asp-route-searchText="@ViewBag.SearchText"
+           class="btn btn-success">
+            <i class="bi bi-file-earmark-excel"></i> Export to Excel
+        </a>
+    </div>
+
+    
+
+</form>
+<hr />
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white p-3">
+            <h5>Total Records</h5>
+            <h3>@Model.Count</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white p-3">
+            <h5>Present</h5>
+            <h3>@Model.Count(x => x.IsPresent)</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-danger text-white p-3">
+            <h5>Absent</h5>
+            <h3>@Model.Count(x => !x.IsPresent)</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white p-3">
+            <h5>Attendance %</h5>
+            <h3>
+                @(Model.Count == 0 ? 0 :
+                                (Model.Count(x => x.IsPresent) * 100 / Model.Count)) %
+            </h3>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Date</th>
+            <th>Meeting Type</th>
+            <th>Venue</th>
+            <th>Department</th>
+            <th>Staff</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count > 0)
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MeetingDate.ToString("dd-MMM-yyyy")</td>
+                    <td>@item.MeetingTypeName</td>
+                    <td>@item.MeetingVenueName</td>
+                    <td>@item.DepartmentName</td>
+                    <td>@item.StaffName</td>
+                    <td>@item.StaffEmail</td>
+                    <td>
+                        @if (item.IsPresent)
+                        {
+                            <span class="badge bg-success">Present</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Absent</span>
+                        }
+                    </td>
+                    <td>@item.Remarks</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-center text-muted">
+                    No records found.
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

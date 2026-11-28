@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Department";
+}
+
+@model MOM_1.Models.MOM_Department
+
+<div class="pagetitle">
+    <h1>Department</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+            </li>
+            <li class="breadcrumb-item">Master</li>
+            <li class="breadcrumb-item active">Department</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Department Create / Update</h5>
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger"></div>
+
+                    <form asp-action="Save"
+                          asp-controller="Department"
+                          method="post">
+
+                        <input type="hidden" asp-for="DepartmentID" />
+
+                        <div class="row mb-3">
+                            <label asp-for="DepartmentName"
+                                   class="col-sm-2 col-form-label">
+                            </label>
+
+                            <div class="col-sm-10">
+                                <input asp-for="DepartmentName"
+                                       class="form-control"
+                                       placeholder="Enter Department Name" />
+
+                                <span asp-validation-for="DepartmentName"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <!-- BUTTONS -->
+                        <div class="text-center">
+                            <button type="submit"
+                                    class="btn btn-success me-2">
+                                <i class="bi bi-check-circle"></i> Save
+                            </button>
+
+                            <button type="reset"
+                                    class="btn btn-warning me-2">
+                                <i class="bi bi-arrow-clockwise"></i> Reset
+                            </button>
+
+                            <a asp-controller="Department"
+                               asp-action="List"
+                               class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

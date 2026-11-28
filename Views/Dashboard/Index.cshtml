@@ -1,0 +1,183 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="section dashboard">
+    <div class="row">
+
+        <!-- Info Cards -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card info-card sales-card">
+                <div class="card-body">
+                    <h5 class="card-title">Total Meetings</h5>
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+                        <div class="ps-3">
+                            <h6>128</h6>
+                            <span class="text-success small pt-1 fw-bold">12 new</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card info-card revenue-card">
+                <div class="card-body">
+                    <h5 class="card-title">Staff Members</h5>
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="ps-3">
+                            <h6>56</h6>
+                            <span class="text-danger small pt-1 fw-bold">3 left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card info-card customers-card">
+                <div class="card-body">
+                    <h5 class="card-title">Meeting Types</h5>
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                            <i class="bi bi-list-task"></i>
+                        </div>
+                        <div class="ps-3">
+                            <h6>12</h6>
+                            <span class="text-success small pt-1 fw-bold">2 new</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card info-card customers-card">
+                <div class="card-body">
+                    <h5 class="card-title">Venues</h5>
+                    <div class="d-flex align-items-center">
+                        <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div class="ps-3">
+                            <h6>8</h6>
+                            <span class="text-warning small pt-1 fw-bold">1 new</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Activity Table with Filtering -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card recent-sales overflow-auto">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Recent Meetings
+                        <span class="filter dropdown">
+                            <i class="bi bi-three-dots-vertical" data-bs-toggle="dropdown"></i>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                <li class="dropdown-header"><h6>Filter Options</h6></li>
+                                <li><a class="dropdown-item" href="#">Last 7 days</a></li>
+                                <li><a class="dropdown-item" href="#">This Month</a></li>
+                                <li><a class="dropdown-item" href="#">This Year</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#">All Meetings</a></li>
+                            </ul>
+                        </span>
+                    </h5>
+
+                    <table class="table table-borderless datatable">
+                        <thead>
+                            <tr>
+                                <th>Meeting Title</th>
+                                <th>Department</th>
+                                <th>Date</th>
+                                <th>Venue</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Team Sync</td>
+                                <td>HR</td>
+                                <td>2025-12-25</td>
+                                <td>Room 101</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Project Planning</td>
+                                <td>IT</td>
+                                <td>2025-12-28</td>
+                                <td>Room 203</td>
+                                <td><span class="badge bg-warning">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Budget Review</td>
+                                <td>Finance</td>
+                                <td>2025-12-30</td>
+                                <td>Room 102</td>
+                                <td><span class="badge bg-danger">Cancelled</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Meetings per Department</h5>
+                    <div id="meetingsChart" style="height: 350px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Meeting Status Overview</h5>
+                    <div id="statusChart" style="height: 350px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // ApexCharts Bar Chart - Meetings per Department
+            var options = {
+                chart: { type: 'bar', height: 350 },
+                series: [{ name: 'Meetings', data: [5, 10, 7, 12] }],
+                xaxis: { categories: ['HR', 'IT', 'Finance', 'Marketing'] }
+            };
+            var chart = new ApexCharts(document.querySelector("#meetingsChart"), options);
+            chart.render();
+
+            // ApexCharts Donut Chart - Meeting Status
+            var options2 = {
+                chart: { type: 'donut', height: 350 },
+                series: [10, 5, 3],
+                labels: ['Completed', 'Pending', 'Cancelled'],
+                colors: ['#2eca6a', '#ffc107', '#ff4d4f']
+            };
+            var chart2 = new ApexCharts(document.querySelector("#statusChart"), options2);
+            chart2.render();
+        });
+    </script>
+}

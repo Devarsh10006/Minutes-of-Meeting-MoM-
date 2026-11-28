@@ -1,0 +1,147 @@
+﻿@model List<MOM_1.Models.MOM_Meetings>
+
+@if (TempData["Success"] != null)
+{
+    <div id="successAlert" class="alert alert-success alert-dismissible fade show" role="alert"
+         style="position:fixed;top:20px;right:20px;z-index:9999;min-width:300px;box-shadow:0 4px 12px rgba(210, 140, 140, 0.15)">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <strong>@TempData["Success"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Warning"] != null)
+{
+    <div id="warningAlert" class="alert alert-warning alert-dismissible fade show" role="alert"
+         style="position:fixed;top:20px;right:20px;z-index:9999;min-width:300px;box-shadow:0 4px 12px rgba(0,0,0,.15)">
+        <i class="bi bi-pencil-fill me-2"></i>
+        <strong>@TempData["Warning"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Danger"] != null)
+{
+    <div id="dangerAlert" class="alert alert-danger alert-dismissible fade show" role="alert"
+         style="position:fixed;top:20px;right:20px;z-index:9999;min-width:300px;box-shadow:0 4px 12px rgba(0,0,0,.15)">
+        <i class="bi bi-trash-fill me-2"></i>
+        <strong>@TempData["Danger"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@{
+    ViewData["Title"] = "Meetings";
+}
+
+<div class="pagetitle mb-3">
+    <h1 class="fw-bold">Meetings</h1>
+</div>
+
+<section class="section">
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header d-flex justify-content-between align-items-center bg-light">
+            <h5 class="mb-0">
+                <i class="bi bi-calendar-event text-primary me-2"></i>
+                Meetings List
+            </h5>
+            <a asp-controller="Meetings" asp-action="Index"
+               class="btn btn-primary btn-sm shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i> Schedule Meeting
+            </a>
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && Model.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Department</th>
+                                <th>Venue</th>
+                                <th>Status</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int i = 1;
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@i</td>
+                                    <td>@item.MeetingDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>@item.MeetingTypeName</td>
+                                    <td>@item.DepartmentName</td>
+                                    <td>@item.MeetingVenueName</td>
+                                    <td>
+                                        @if (item.IsCancelled == true)
+                                        {
+                                            <span class="badge bg-danger">Cancelled</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">Scheduled</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+
+                                        <a asp-controller="Meetings"
+                                           asp-action="Index"
+                                           asp-route-id="@item.MeetingID"
+                                           class="btn btn-warning btn-sm me-1"
+                                           title="Edit">
+                                            <i class="bi bi-pencil-square"></i> Edit
+                                        </a>
+
+                                        <form asp-controller="Meetings"
+                                              asp-action="Delete"
+                                              method="post"
+                                              style="display:inline;"
+                                              onsubmit="return confirm('Delete this meeting?');">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.MeetingID" />
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm me-1"
+                                                    title="Delete">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </button>
+                                        </form>
+
+                                    </td>
+                                </tr>
+                                i++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-calendar-x fs-1 text-muted"></i>
+                    <p class="text-muted mt-3">No meetings scheduled</p>
+                    <a asp-controller="Meetings" asp-action="Index"
+                       class="btn btn-primary btn-sm">
+                        Add First Meeting
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        setTimeout(function () {
+            ['successAlert', 'warningAlert', 'dangerAlert'].forEach(function (id) {
+                let el = document.getElementById(id);
+                if (el) { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }
+            });
+        }, 3000);
+    </script>
+}
